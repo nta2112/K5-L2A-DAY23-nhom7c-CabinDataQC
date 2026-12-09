@@ -43,6 +43,13 @@ dms,cab_1002,30-60,dao_trai_phai,cao,Bài 3,trung bình x bên trái ảnh >= b�
 dms,cab_1005,200-209,trung_point_id,cao,Bài 3,lặp point_id trong group
 dms,cab_1006,20-80,thieu_skeleton,cao,Bài 3,thiếu hẳn skeleton
 dms,cab_1006,220-230,occ_va_out,cao,Bài 3,điểm vừa occluded=1 vừa outside=1
+oms,17,ann=117,thieu_mat_na,cao,Bài 2,S2 belt=fastened nhưng không có mặt nạ part=diagonal
+oms,19,ann=131;132,mat_na_trung,cao,Bài 2,trùng 92% diện tích mặt nạ nhỏ hơn
+oms,21,ann=146;145,mat_na_phu_tay,cao,Bài 2,cổ tay [10] (Visible) nằm trong mặt nạ dây chéo 146
+oms,23,ann=160,pose_dao_lr,cao,Bài 4,"đảo L/R theo ảnh ở cặp 7/6, 13/12"
+oms,26,ann=180,pose_occ_out,cao,Bài 4,điểm [14] vừa occluded vừa outside
+oms,28,ann=194,pose_thieu_scope,cao,Bài 4,chỉ 5/17 điểm Visible mà không ghi UNCERTAIN_SCOPE
+oms,31,ann=206,thieu_pose,cao,Bài 4,person không có skeleton pose
 hoso,cab_2078.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,"toạ độ không có chữ GPS trong ghi_chu: bãi thử 21.0131, 105.7768"
 hoso,tran.thi.binh_dms03.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,tên chữ thường trong file: tran.thi.binh_dms03.mp4
 hoso,cab_2276.mp4,ghi_chu,danh_tinh_bien_so,cao,Ô 2,"biển số trong ghi_chu: xe 30A-512.34, cửa trái"
@@ -50,6 +57,17 @@ dms,cab_1008,125-175,mar_vs_nhan,tb,DMS × Bài 3,MAR >= 0.55 liên tục 51 fra
 dms,cab_1003,,lech_kich_ban,tb,DMS × Ô 1,"kịch bản DMS-03 kỳ vọng {'eyes_closed': 2}, thực tế {'eyes_closed': 1}"
 dms,cab_1005,,lech_kich_ban,tb,DMS × Ô 1,"kịch bản DMS-05 kỳ vọng không có, thực tế {'eyes_closed': 1}"
 dms,cab_1007,,lech_kich_ban,tb,DMS × Ô 1,"kịch bản DMS-07 kỳ vọng {'eyes_closed': 1}, thực tế {'eyes_closed': 2}"
+oms,3,ann=18,seat_theo_hong,tb,Bài 1 × Bài 4,hông ở vùng S4 nhưng seat=S5
+oms,10,ann=63,ghe_tre_khong_tre,thap,Bài 1,child_seat S3 không có person child: ghế trống hay thiếu nhãn trẻ? mở ảnh
+oms,15,ann=107,seat_theo_hong,tb,Bài 1 × Bài 4,hông ở vùng S4 nhưng seat=S5
+oms,15,ann=107;106,ghe_tre_lech,tb,Bài 1,person tâm trong child_seat S4 nhưng seat=S5
+oms,15,ann=106,ghe_tre_khong_tre,thap,Bài 1,child_seat S4 không có person child: ghế trống hay thiếu nhãn trẻ? mở ảnh
+oms,18,ann=128,ghe_tre_khong_tre,thap,Bài 1,child_seat S5 không có person child: ghế trống hay thiếu nhãn trẻ? mở ảnh
+oms,33,ann=219,belt_khong_can_cu,tb,Bài 1 × Bài 4,"belt=fastened nhưng hai vai (6, 7) không Visible -> nên là unknown"
+oms,36,ann=237,ghe_tre_khong_tre,thap,Bài 1,child_seat S3 không có person child: ghế trống hay thiếu nhãn trẻ? mở ảnh
+oms,37,ann=242,ghe_tre_khong_tre,thap,Bài 1,child_seat S4 không có person child: ghế trống hay thiếu nhãn trẻ? mở ảnh
+oms,38,ann=246,seat_theo_hong,tb,Bài 1 × Bài 4,hông ở vùng S3 nhưng seat=S4
+oms,39,ann=257,ghe_tre_khong_tre,thap,Bài 1,child_seat S4 không có person child: ghế trống hay thiếu nhãn trẻ? mở ảnh
 dms,cab_1001,180-180,nhay_diem,tb,Bài 3,skeleton nhảy > 10% bề rộng mặt giữa hai frame
 dms,cab_1006,122-188,thu_tu_doc,thap,Bài 3,thứ tự dọc mắt < mũi < miệng không thoả (cần mở ảnh kiểm mặt ngửa)
 dms,cab_1007,90-90,diem_ngoai_hop,tb,Bài 3,có điểm Bài 3 nằm ngoài hộp mặt
