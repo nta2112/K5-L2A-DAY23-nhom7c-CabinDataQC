@@ -1,6 +1,6 @@
 # Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
 
-Người lập: Duy Anh (Nhóm `nhom7c` · K5 - L2A)   Ngày: 2026-12-09   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
+Người lập: Trương Duy Anh (`2A202603027` · Nhóm `nhom7c` · K5 - L2A)   Ngày: 2026-12-09   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
 
 ## 1. Máy quét gì
 | Phần | Số mục quét | Số cờ | Cờ mức cao |

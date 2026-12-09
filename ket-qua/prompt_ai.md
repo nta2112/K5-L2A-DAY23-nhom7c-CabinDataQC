@@ -1,6 +1,6 @@
 # Nhờ trợ lý AI viết quy tắc kiểm — Vị trí Bài 3 (`tuychon_bai3_vi_tri`)
 
-Người thực hiện: Duy Anh (`nhom7c` · K5 - L2A)  
+Người thực hiện: Trương Duy Anh (`2A202603027` · `nhom7c` · K5 - L2A)  
 Quy tắc cài đặt: `tuychon_bai3_vi_tri(L)` trong `src/kiem_cabin.py` (`diem_ngoai_hop`, `nhay_diem`, `thu_tu_doc`).
 
 ---
