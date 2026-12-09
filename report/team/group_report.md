@@ -1,38 +1,39 @@
-# Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
+# Hồ sơ gói dữ liệu cabin GĐ2 - Ô 4: QC tự động (lô CAB-B01)
 
-Người lập: Trương Duy Anh (`2A202603027` · Nhóm `nhom7c` · K5 - L2A)   Ngày: 2026-12-09   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
+Người lập: Nhóm nhom7c (K5 - L2A) | Ngày: 09/12/2026 | Guideline: Day21-DMS Gán nhãn và kiểm tra, Day22-OMS và kiểm tra
 
 ## 1. Máy quét gì
 | Phần | Số mục quét | Số cờ | Cờ mức cao |
 |---|---|---|---|
 | Hồ sơ (manifest, phiếu, chia tập, ma trận) | 354 dòng | 29 | 26 |
 | DMS (frame, sự kiện, Bài 3) | 8 clip / 2.880 frame | 22 | 15 |
-| OMS (Bài 1, 2, 4) | 40 ảnh / 264 nhãn | 3 | 3 |
-| **Tổng cộng** | **354 dòng · 8 clip · 40 ảnh** | **54** | **44** |
+| OMS (Bài 1, 2, 4) | 40 ảnh / 264 nhãn | 21 | 10 |
+| Tổng cộng | 354 dòng, 8 clip, 40 ảnh | 72 | 51 |
 
-*(Số liệu khớp trực tiếp với `ket-qua/report_CAB-B01.csv` sinh từ `src/kiem_cabin.py` hiện tại: 44 cờ mức `cao`, 9 cờ mức `tb`, 1 cờ mức `thap`. Phần OMS hiện mới chạy `oms_bai1_co_ban`; `TODO-6`, `TODO-7` và `tuychon_oms_nang_cao` sẽ được cập nhật lại số liệu sau khi tích hợp.)*
+Số liệu trên lấy trực tiếp từ ket-qua/report_CAB-B01.csv (chạy bằng src/kiem_cabin.py bản đã làm đủ TODO-1 đến TODO-7 và 4 phần nâng cao). Trong 72 cờ có 51 cờ mức cao, 14 cờ trung bình và 7 cờ mức thấp. Trước khi chạy trên CAB-B01, nhóm đã test script trên lô luyện CAB-L01, phần bắt buộc đạt precision 100% và recall 100% (26/26), phần nâng cao bắt được 5/5 lỗi.
 
 ## 2. Người xem gì
-- **Đã mở ảnh/video và bảng đối chiếu:** `33` cờ trong `ket-qua/issue_list.csv` (cách chọn: toàn bộ `3/3` cờ OMS mức `cao` hiện có, `18` cờ DMS & Bài 3 kèm ảnh/biểu đồ xuất bằng `src/xem.py` trong `ket-qua/issue/`, và `12` cờ Hồ sơ đại diện đủ mọi nhóm quy tắc danh tính, phiếu đồng ý, chia tập và ma trận phủ).
-- **Trong số đã mở:** `32` lỗi thật (`loi_that`), `1` hợp lệ (`hop_le`: `I-DMS-17` — `cab_1006`, `122-188`, quy tắc `thu_tu_doc` mức `thap`, xác nhận người lái ngửa mặt `head=up` hợp lệ) → **precision ước lượng = `97,0%`** (`32/33`; riêng phần quy tắc bắt buộc là `100%`). Ngoài ra có 1 ca *"cờ đúng nhưng sửa khác chỗ"*: `I-DMS-05` (`cab_1003`, `154-171`, `ear_vs_nhan` — mắt trái vẫn mở, do lóa kính làm điểm Bài 3 lệch nên phải đặt lại điểm `mattrai` 14–21 và giữ nguyên `eye=open`).
-- **Mẫu kiểm tay ngoài cờ (ảnh/clip KHÔNG bị cờ):** đã mở kiểm tra `3` ảnh OMS không bị cờ (`oms_0001`, `oms_0002`, `oms_0004`), thấy `0` lỗi Bài 1 → ước lượng lỗi lọt ở các quy tắc đã cài đặt thấp (`≈ 0%` trên mẫu nhỏ), nhưng **chưa đánh giá hết lỗi lọt của Bài 2 (mặt nạ dây) và Bài 4 (pose)** do chưa chạy `TODO-6/7`.
+- Nhóm đã mở ảnh/video và đối chiếu bảng cho 43 cờ, ghi lại trong ket-qua/issue_list.csv. Cách chọn mẫu: mở hết toàn bộ 10/10 cờ OMS mức cao (gồm cả Bài 1, Bài 2 và Bài 4) cộng thêm 3 cờ OMS nâng cao mức trung bình (I-OMS-11 đến I-OMS-13), 18 cờ DMS/Bài 3 và 12 cờ Hồ sơ rải đều các loại lỗi danh tính, phiếu đồng ý, chia tập và ma trận. Ảnh xác nhận lưu ở thư mục ket-qua/issue/.
+- Kết quả sau khi kiểm tay: 42 ca là lỗi thật, 1 ca hợp lệ là I-DMS-17 (clip cab_1006, đoạn 122-188 bị cờ thu_tu_doc mức thấp vì tài xế ngửa mặt head=up nên trên ảnh mũi nằm cao hơn mắt, mở ảnh ra thấy điểm vẫn bám đúng). Precision ước lượng đạt 97,7% (42/43), riêng các quy tắc bắt buộc là 100%. Ngoài ra có 1 ca cờ đúng nhưng chỗ cần sửa lại khác là I-DMS-05 (cab_1003, 154-171, ear_vs_nhan): mở frame lên thấy mắt tài xế vẫn mở, chỉ bị lóa kính làm lệch điểm Bài 3 nên cần sửa lại điểm mattrai (14-21) chứ không đổi nhãn eye=open.
+- Kiểm tay ngoài cờ: nhóm có mở ngẫu nhiên thêm 3 ảnh OMS không bị báo cờ (oms_0001, oms_0002, oms_0004) và chưa thấy sót lỗi nào (ước lượng lỗi lọt khoảng 0% trên mẫu nhỏ này, nhưng vẫn cần để ý các lỗi script không bắt được ở mục dưới).
 
 ## 3. Rủi ro đã biết (nói thật phần còn lọt)
-- **Loại lỗi script không thấy được:**
-  - Nhóm kiểm tra OMS **Bài 2** (`thieu_mat_na`, `mat_na_phu_tay`, `mat_na_trung`), **Bài 4** (`thieu_pose`, `pose_occ_out`, `pose_thieu_scope`, `pose_dao_lr`) và **OMS nâng cao** (`belt_khong_can_cu`, `ghe_tre_lech`, `ghe_tre_khong_tre`, `seat_theo_hong`) chưa được cài trong `src/kiem_cabin.py` tại thời điểm lập báo cáo nên chắc chắn còn bỏ lọt lỗi ở các mảng này.
-  - Các lỗi định tính mà quy tắc hình học không bắt được: box người/ghế lỏng hoặc cắt thiếu, bỏ sót đối tượng hoàn toàn (missed label), người ngáp khẽ/che tay (`mouth=occluded`) không tính được MAR, hoặc một điểm đơn lẻ trong skeleton lớn lệch nhẹ `< 10%` bề rộng mặt.
-- **Quy tắc còn báo nhầm hoặc dễ gây hiểu nhầm:**
-  - `thu_tu_doc` (mức `thap`): sẽ báo trên các đoạn tài xế ngửa mặt (`head=up`) trước camera táp-lô (`I-DMS-17`). Cách xử lý: giữ mức `thap` để người kiểm mở ảnh đối chứng thay vì sửa hàng loạt.
-  - `ear_vs_nhan`: báo chung cho cả lỗi sai nhãn `eye` (`I-DMS-07`) và lỗi lệch điểm Bài 3 do lóa kính (`I-DMS-05`), luôn phải mở frame video bằng `src/xem.py` trước khi quyết định sửa nhãn hay sửa điểm.
-  - `lech_kich_ban`: là cờ cấp clip tổng hợp, thường đi kèm các cờ chi tiết hơn (`frame_thieu_su_kien`, `su_kien_qua_ngan`, `chong_lan`), cần đối chiếu chéo để tránh đếm trùng lỗi.
+- Các lỗi script không tự thấy được:
+  - Những lỗi phải nhìn bằng mắt như box vẽ hơi lỏng hoặc cắt mất một phần người/ghế, quên không vẽ nhãn cho đối tượng, hay người ngáp khẽ/che miệng (mouth=occluded) nên không tính được MAR. Với landmark Bài 3, nếu chỉ 1 điểm lệch nhẹ dưới 10% chiều rộng mặt thì quy tắc nhay_diem cũng sẽ bỏ qua.
+  - Ở Bài 2 OMS, mat_na_phu_tay hiện chỉ kiểm đúng tọa độ điểm cổ tay (10, 11) khi Visible. Nếu mặt nạ tô lẹm sang bàn tay nhưng điểm cổ tay nằm sát mép ngoài dây hoặc bị đánh occluded thì script không bắt được. Còn thieu_mat_na đang bỏ qua ca hai vai bị che nên nếu ngực bị che nhưng vẫn thấy một đoạn dây thì cần người kiểm tay thêm.
+- Các quy tắc hay báo nhầm hoặc dễ hiểu sai:
+  - ghe_tre_khong_tre (mức thấp, 6 cờ): nhìn dữ liệu nhãn không thể biết đó là ghế trẻ em trống thật hay người gán quên box person child, bắt buộc phải mở ảnh mới quyết được.
+  - thu_tu_doc (mức thấp, 1 cờ): dễ báo nhầm khi tài xế ngửa đầu trước camera táp-lô như ca I-DMS-17, nên nhóm để mức thấp để mở kiểm chứ không sửa theo máy.
+  - ear_vs_nhan: có thể do sai nhãn eye (I-DMS-07) hoặc do lệch điểm landmark vì lóa kính (I-DMS-05), lúc nào cũng phải xem frame trước khi sửa.
+  - lech_kich_ban: là cờ báo ở cấp clip nên hay đi kèm các cờ chi tiết hơn (frame_thieu_su_kien, su_kien_qua_ngan, chong_lan), khi đếm lỗi cần nhìn chéo để khỏi tính đúp.
 
 ## 4. Quyết định lô: Release / Hold / Rework
-- **Quyết định:** **Rework** (tạm giữ lô, không Release cho đến khi sửa xong toàn bộ lỗi nghiêm trọng và chạy lại QC đầy đủ).
-- **Lý do (dẫn mã issue):**
-  1. **Vi phạm quyền riêng tư và phiếu đồng ý (bắt buộc chặn Release):** lộ tên thật trong tên tệp (`I-HS-01`, `I-HS-02`), tọa độ GPS (`I-HS-03`), biển số xe (`I-HS-04`); còn 5 clip của người tham gia `P021` đã rút đồng ý `C021` (`I-HS-06`); clip thật thiếu phiếu (`I-HS-05`), phiếu do nhân viên tick sẵn (`I-HS-07`), sai người (`I-HS-08`), thiếu mục `rut_lai` (`I-HS-09`).
-  2. **Lỗi chia tập và thiếu độ phủ ma trận:** 3 ảnh synthetic lọt vào tập test (`I-HS-10`), rò rỉ danh tính `P002` giữa train và test (`I-HS-11`), 3 ô ma trận thiếu clip thật (`I-HS-12`, riêng `khau_trang|nang_gat` = 0/10).
-  3. **Lỗi nhãn DMS, Bài 3 và OMS mức `cao`:** lệch/đảo/chồng/thiếu sự kiện và nhãn frame (`I-DMS-01`..`I-DMS-03`, `I-DMS-06`..`I-DMS-09`, `I-DMS-13`, `I-DMS-14`), lỗi cấu trúc & vị trí landmark Bài 3 (`I-DMS-04`, `I-DMS-05`, `I-DMS-10`..`I-DMS-12`, `I-DMS-16`, `I-DMS-18`), và 3 lỗi OMS Bài 1 mức `cao` (`I-OMS-01`..`I-OMS-03`).
-- **Việc phải xong trước khi gửi khách:**
-  1. **Hồ sơ:** xóa ngay 5 clip và nhãn liên quan của `P021` (`C021`); ẩn danh tên tệp và xóa GPS/biển số trong `manifest.csv`; tạm giữ các clip thiếu/sai phiếu (`I-HS-05`, `I-HS-07`..`I-HS-09`); chuyển ảnh synthetic ra khỏi tập test và gom toàn bộ clip `P002` về một tập (`I-HS-10`, `I-HS-11`); thu bổ sung clip thật cho 3 ô ma trận thiếu (`I-HS-12`).
-  2. **Nhãn DMS/Bài 3 & OMS:** sửa toàn bộ các issue `loi_that` (`I-DMS-01`..`I-DMS-16`, `I-DMS-18`, `I-OMS-01`..`I-OMS-03`) theo đúng hành động trong `ket-qua/issue_list.csv` (giữ nguyên ca hợp lệ `I-DMS-17`).
-  3. **Tích hợp & chạy lại QC:** hoàn thiện `TODO-6`, `TODO-7`, `tuychon_oms_nang_cao`, chạy lại `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv`, kiểm tay toàn bộ cờ OMS mức `cao` mới sinh ra rồi cập nhật chốt Ô 4 trước khi Release.
+- Quyết định: Rework
+- Lý do (dẫn mã issue):
+  - Hồ sơ đang dính nhiều lỗi không thể bỏ qua về quyền riêng tư và phiếu đồng ý.
+  - Phần chia tập và độ phủ cũng có vấn đề: 3 ảnh synthetic nằm trong tập test (I-HS-10), P002 bị chia vào cả train lẫn test (I-HS-11), và 3 ô ma trận chưa đủ 10 clip thật.
+  - Nhãn DMS và OMS còn nhiều lỗi mức cao: sự kiện bị đặt lệch, gõ ngược start/end, quá ngắn, chồng lấn hoặc thiếu hẳn (I-DMS-01 đến I-DMS-03, I-DMS-06 đến I-DMS-09, I-DMS-13, I-DMS-14); landmark Bài 3 bị đảo trái/phải, trùng ID, thiếu skeleton, vừa occluded vừa outside, điểm nhảy hoặc văng ngoài hộp mặt (I-DMS-04, I-DMS-05, I-DMS-10 đến I-DMS-12, I-DMS-16, I-DMS-18); bên OMS có 10 lỗi mức cao.
+- Việc phải xong trước khi gửi khách:
+  1. Dọn sạch phần hồ sơ: xóa 5 clip và nhãn của P021 (C021), đổi tên file ẩn danh và xóa GPS/biển số trong manifest.csv, tạm giữ các clip lỗi phiếu (I-HS-05, I-HS-07 đến I-HS-09), rút ảnh synthetic khỏi tập test, gom hết clip của P002 về một tập và thu bù cho 3 ô ma trận đang thiếu.
+  2. Sửa toàn bộ nhãn DMS/Bài 3 bị lỗi thật (I-DMS-01 đến I-DMS-16, I-DMS-18), giữ nguyên ca hợp lệ I-DMS-17.
+  3. Sửa hết 10 lỗi OMS mức cao (I-OMS-01 đến I-OMS-10) và 3 lỗi OMS nâng cao đã xác nhận (I-OMS-11 đến I-OMS-13), rà nốt các cờ mức thấp (ghe_tre_khong_tre), sau đó chạy lại src/kiem_cabin.py đảm bảo không còn cờ mức cao rồi mới cho Release.
