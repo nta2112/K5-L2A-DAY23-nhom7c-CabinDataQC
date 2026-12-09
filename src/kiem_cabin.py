@@ -466,7 +466,78 @@ def tuychon_oms_nang_cao(L):
 def tuychon_bai3_vi_tri(L):
     """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
     thứ tự dọc mắt < mũi < miệng (mức thấp: mặt ngửa với camera táp-lô là hợp lệ)."""
-    pass
+    mat_ids = SKELETON["mattrai"] + SKELETON["matphai"]
+    mui_ids = SKELETON["songmui"]
+    mieng_ids = SKELETON["moingoai"] + SKELETON["moitrong"]
+    cap_lr = (("mattrai", "matphai"), ("longmaytrai", "longmayphai"))
+    for clip, frs in L["frames"].items():
+        ngoai_f, nhay_f, doc_f = [], [], []
+        prev_f = None
+        prev_tam = {}
+        prev_dao = False
+        for r in frs:
+            f = int(r["frame"])
+            x1, y1 = float(r["face_x1"]), float(r["face_y1"])
+            x2, y2 = float(r["face_x2"]), float(r["face_y2"])
+            rong = x2 - x1
+            d = diem_dung_duoc(L, clip, f)
+
+            # 1. Điểm ngoài hộp mặt
+            ngoai_pids = {pid for pid, (x, y) in d.items() if x < x1 or x > x2 or y < y1 or y > y2}
+            if ngoai_pids:
+                ngoai_f.append(f)
+
+            # Kiểm xem frame có đang bị đảo trái/phải không (đã do todo5 bắt)
+            dang_dao = any(
+                (xl := [d[p][0] for p in SKELETON[tr] if p in d])
+                and (xr := [d[p][0] for p in SKELETON[ph] if p in d])
+                and statistics.fmean(xl) >= statistics.fmean(xr)
+                for tr, ph in cap_lr
+            )
+
+            # 2. Skeleton nhảy > 10% bề rộng mặt giữa hai frame liên tiếp
+            # Bỏ qua skeleton có điểm ngoài hộp (đã báo diem_ngoai_hop) hoặc khi đảo L/R (dao_trai_phai)
+            cur_tam = {}
+            for skel, pids in SKELETON.items():
+                if any(p in ngoai_pids for p in pids):
+                    continue
+                pts = [d[p] for p in pids if p in d]
+                if pts:
+                    cur_tam[skel] = (statistics.fmean(p[0] for p in pts),
+                                     statistics.fmean(p[1] for p in pts))
+            jumped = False
+            if prev_f is not None and f == prev_f + 1 and rong > 0 and not dang_dao and not prev_dao:
+                nguong = 0.10 * rong
+                for skel, (cx, cy) in cur_tam.items():
+                    if skel in prev_tam:
+                        px, py = prev_tam[skel]
+                        if math.hypot(cx - px, cy - py) > nguong:
+                            jumped = True
+                            break
+                if jumped:
+                    nhay_f.append(f)
+
+            # 3. Thứ tự dọc mắt < mũi < miệng
+            ymat = [d[p][1] for p in mat_ids if p in d]
+            ymui = [d[p][1] for p in mui_ids if p in d]
+            ymieng = [d[p][1] for p in mieng_ids if p in d]
+            if ((ymat and ymui and statistics.fmean(ymat) >= statistics.fmean(ymui))
+                    or (ymui and ymieng and statistics.fmean(ymui) >= statistics.fmean(ymieng))
+                    or (ymat and ymieng and statistics.fmean(ymat) >= statistics.fmean(ymieng))):
+                doc_f.append(f)
+
+            prev_f = f
+            prev_dao = dang_dao
+            if not jumped:
+                prev_tam = cur_tam
+
+        for ds, ma, muc, ct in (
+            (ngoai_f, "diem_ngoai_hop", "tb", "có điểm Bài 3 nằm ngoài hộp mặt"),
+            (nhay_f, "nhay_diem", "tb", "skeleton nhảy > 10% bề rộng mặt giữa hai frame"),
+            (doc_f, "thu_tu_doc", "thap", "thứ tự dọc mắt < mũi < miệng không thoả (cần mở ảnh kiểm mặt ngửa)"),
+        ):
+            for s, t in gop_frame(ds):
+                flag("dms", clip, f"{s}-{t}", ma, muc, "Bài 3", ct)
 
 # =====================================================================
 def main():

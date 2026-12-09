@@ -50,3 +50,6 @@ dms,cab_1008,125-175,mar_vs_nhan,tb,DMS × Bài 3,MAR >= 0.55 liên tục 51 fra
 dms,cab_1003,,lech_kich_ban,tb,DMS × Ô 1,"kịch bản DMS-03 kỳ vọng {'eyes_closed': 2}, thực tế {'eyes_closed': 1}"
 dms,cab_1005,,lech_kich_ban,tb,DMS × Ô 1,"kịch bản DMS-05 kỳ vọng không có, thực tế {'eyes_closed': 1}"
 dms,cab_1007,,lech_kich_ban,tb,DMS × Ô 1,"kịch bản DMS-07 kỳ vọng {'eyes_closed': 1}, thực tế {'eyes_closed': 2}"
+dms,cab_1001,180-180,nhay_diem,tb,Bài 3,skeleton nhảy > 10% bề rộng mặt giữa hai frame
+dms,cab_1006,122-188,thu_tu_doc,thap,Bài 3,thứ tự dọc mắt < mũi < miệng không thoả (cần mở ảnh kiểm mặt ngửa)
+dms,cab_1007,90-90,diem_ngoai_hop,tb,Bài 3,có điểm Bài 3 nằm ngoài hộp mặt

@@ -183,6 +183,58 @@ class DmsChecksTest(unittest.TestCase):
             got = {(f["quy_tac"], f["vi_tri"]) for f in qc.FLAGS}
             self.assertEqual(got, {("mar_vs_nhan", "12-24"), ("lech_kich_ban", "")})
 
+    def test_bai3_position_checks(self):
+        def make_face(eye_y=120.0, nose_y=150.0, mouth_y=180.0, eye_shift_x=0.0, extra_pt=None):
+            pts = []
+            for pid in qc.SKELETON["mattrai"]:
+                pts.append({"point_id": str(pid), "skeleton": "mattrai",
+                            "x": str(130.0 + eye_shift_x), "y": str(eye_y), "outside": "0"})
+            for pid in qc.SKELETON["matphai"]:
+                pts.append({"point_id": str(pid), "skeleton": "matphai",
+                            "x": "170.0", "y": str(eye_y), "outside": "0"})
+            for pid in qc.SKELETON["songmui"]:
+                x = extra_pt[0] if (extra_pt and pid == 12) else 150.0
+                y = extra_pt[1] if (extra_pt and pid == 12) else nose_y
+                pts.append({"point_id": str(pid), "skeleton": "songmui",
+                            "x": str(x), "y": str(y), "outside": "0"})
+            for pid in qc.SKELETON["moingoai"]:
+                pts.append({"point_id": str(pid), "skeleton": "moingoai",
+                            "x": "150.0", "y": str(mouth_y), "outside": "0"})
+            return pts
+
+        frames = self._make_frames(
+            5,
+            face_x1=lambda f: "100.0",
+            face_y1=lambda f: "100.0",
+            face_x2=lambda f: "200.0",  # width = 100 -> 10% = 10 px
+            face_y2=lambda f: "200.0",
+        )
+        # f0: normal
+        # f1: mattrai jumps +20 px (> 10% width) -> nhay_diem
+        # f2: returns to normal (should NOT be flagged as nhay_diem)
+        # f3: point 12 at (250, 150) outside face box [100, 200] -> diem_ngoai_hop (not nhay_diem)
+        # f4 (clip c2): eye_y=160 >= nose_y=150 -> thu_tu_doc (muc="thap")
+        frames_c2 = [{"clip": "c2", "frame": "0", "face_x1": "100.0", "face_y1": "100.0",
+                      "face_x2": "200.0", "face_y2": "200.0", "eye": "open", "mouth": "closed",
+                      "head": "up", "gaze": "road", "can_review": "0"}]
+        frames["c2"] = frames_c2
+        frames["c1"] = frames["c1"][:4]
+        diem = {
+            ("c1", 0): make_face(),
+            ("c1", 1): make_face(eye_shift_x=20.0),
+            ("c1", 2): make_face(),
+            ("c1", 3): make_face(extra_pt=(250.0, 150.0)),
+            ("c2", 0): make_face(eye_y=160.0, nose_y=150.0, mouth_y=180.0),
+        }
+        with patch.object(qc, "FLAGS", []):
+            qc.tuychon_bai3_vi_tri({"frames": frames, "diem": diem})
+            got = {(f["doi_tuong"], f["quy_tac"], f["vi_tri"], f["muc"]) for f in qc.FLAGS}
+            self.assertEqual(got, {
+                ("c1", "nhay_diem", "1-1", "tb"),
+                ("c1", "diem_ngoai_hop", "3-3", "tb"),
+                ("c2", "thu_tu_doc", "0-0", "thap"),
+            })
+
 
 if __name__ == "__main__":
     unittest.main()
