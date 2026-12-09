@@ -1,0 +1,52 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+hoso,Nguyen_Van_An_ngap.mp4,file,danh_tinh_ten,cao,Ô 2,tên thật trong file: Nguyen_Van_An_ngap.mp4
+hoso,cab_2252.mp4,ghi_chu,danh_tinh_gps,cao,Ô 2,"toạ độ GPS trong ghi_chu: GPS 21.0285,105.8542 bãi thử"
+dms,cab_1002,120-269,end_nho_hon_start,cao,DMS,dòng 4: end < start
+dms,cab_1005,141-146,su_kien_qua_ngan,cao,DMS,dòng 8: eyes_closed 6 frame
+oms,3,ann=15;18,trung_ghe,cao,Bài 1,"ghế S5: ['adult', 'adult']"
+oms,9,ann=51,tre_ghe_lai,cao,Bài 1,TRE O GHE LAI
+oms,12,ann=85,thieu_thuoc_tinh,cao,Bài 1,THIEU belt
+hoso,cab_2033.mp4,consent_id,thieu_phieu,cao,Ô 2,clip thật thiếu consent_id
+hoso,cab_2042.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021: trang_thai=da_rut
+hoso,cab_2051.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021: trang_thai=da_rut
+hoso,cab_2082.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045: nguoi_tick=nhan_vien
+hoso,cab_2094.mp4,consent_id,phieu_sai_nguoi,cao,Ô 2,"phiếu C001 của P001, clip của P002"
+hoso,cab_2115.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045: nguoi_tick=nhan_vien
+hoso,cab_2184.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021: trang_thai=da_rut
+hoso,cab_2214.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026: thiếu tick rut_lai
+hoso,cab_2220.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021: trang_thai=da_rut
+hoso,cab_2230.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026: thiếu tick rut_lai
+hoso,cab_2242.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045: nguoi_tick=nhan_vien
+hoso,cab_2251.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026: thiếu tick rut_lai
+hoso,cab_2255.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045: nguoi_tick=nhan_vien
+hoso,cab_2260.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026: thiếu tick rut_lai
+hoso,cab_2275.mp4,consent_id,thieu_phieu,cao,Ô 2,clip thật thiếu consent_id
+hoso,cab_2279.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021: trang_thai=da_rut
+hoso,cab_2290.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026: thiếu tick rut_lai
+hoso,syn_0001.png,split,synth_trong_test,cao,Ô 3,dữ liệu synth nằm ở tập test
+hoso,syn_0002.png,split,synth_trong_test,cao,Ô 3,dữ liệu synth nằm ở tập test
+hoso,syn_0003.png,split,synth_trong_test,cao,Ô 3,dữ liệu synth nằm ở tập test
+hoso,P002,split,ro_ri_nguoi,cao,Ô 3,P002 có clip ở cả train và test
+hoso,ma_tran,khau_trang|dem_ir,o_thieu,tb,Ô 1,ô khau_trang|dem_ir: 7 clip thật < mục tiêu 10
+hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,ô khau_trang|nang_gat: 0 clip thật < mục tiêu 10
+hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,ô khau_trang|ham: 8 clip thật < mục tiêu 10
+dms,cab_1001,286-348,su_kien_vs_frame,cao,DMS,sự kiện yawn (dòng 3) chỉ có 3/63 frame mouth=yawn
+dms,cab_1001,226-288,frame_thieu_su_kien,cao,DMS,đoạn mouth=yawn (63 frame) thiếu sự kiện yawn
+dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,đoạn eye=closed (48 frame) thiếu sự kiện eyes_closed
+dms,cab_1004,300-304,gia_tri_khong_hop_le,cao,DMS,cột gaze có giá trị ngoài GIA_TRI
+dms,cab_1004,92-109,su_kien_vs_frame,cao,DMS,sự kiện eyes_closed (dòng 6) có frame eye=open
+dms,cab_1007,156-185,chong_lan,cao,DMS,eyes_closed dòng 9 (150-185) chồng dòng 10 (156-194)
+dms,cab_1007,189-194,su_kien_vs_frame,cao,DMS,sự kiện eyes_closed (dòng 10) có frame eye=open
+dms,cab_1003,154-171,ear_vs_nhan,cao,DMS × Bài 3,eye=open nhưng EAR < 45% mức mở: mattrai (med=0.210)
+dms,cab_1004,92-109,ear_vs_nhan,cao,DMS × Bài 3,"eye=open nhưng EAR < 45% mức mở: matphai (med=0.303), mattrai (med=0.298)"
+dms,cab_1002,30-60,dao_trai_phai,cao,Bài 3,trung bình x bên trái ảnh >= bên phải ảnh
+dms,cab_1005,200-209,trung_point_id,cao,Bài 3,lặp point_id trong group
+dms,cab_1006,20-80,thieu_skeleton,cao,Bài 3,thiếu hẳn skeleton
+dms,cab_1006,220-230,occ_va_out,cao,Bài 3,điểm vừa occluded=1 vừa outside=1
+hoso,cab_2078.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,"toạ độ không có chữ GPS trong ghi_chu: bãi thử 21.0131, 105.7768"
+hoso,tran.thi.binh_dms03.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,tên chữ thường trong file: tran.thi.binh_dms03.mp4
+hoso,cab_2276.mp4,ghi_chu,danh_tinh_bien_so,cao,Ô 2,"biển số trong ghi_chu: xe 30A-512.34, cửa trái"
+dms,cab_1008,125-175,mar_vs_nhan,tb,DMS × Bài 3,MAR >= 0.55 liên tục 51 frame nhưng mouth != yawn
+dms,cab_1003,,lech_kich_ban,tb,DMS × Ô 1,"kịch bản DMS-03 kỳ vọng {'eyes_closed': 2}, thực tế {'eyes_closed': 1}"
+dms,cab_1005,,lech_kich_ban,tb,DMS × Ô 1,"kịch bản DMS-05 kỳ vọng không có, thực tế {'eyes_closed': 1}"
+dms,cab_1007,,lech_kich_ban,tb,DMS × Ô 1,"kịch bản DMS-07 kỳ vọng {'eyes_closed': 1}, thực tế {'eyes_closed': 2}"

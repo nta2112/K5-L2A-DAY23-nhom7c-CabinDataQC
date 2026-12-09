@@ -87,5 +87,102 @@ class StudentToolsTest(unittest.TestCase):
                 xem.doc_frame("test.mp4", 9999)
 
 
+class DmsChecksTest(unittest.TestCase):
+    def _make_frames(self, n, **overrides):
+        rows = []
+        for f in range(n):
+            r = {"clip": "c1", "frame": str(f), "eye": "open", "mouth": "closed",
+                 "head": "front", "gaze": "road", "can_review": "0"}
+            for col, fn in overrides.items():
+                r[col] = fn(f)
+            rows.append(r)
+        return {"c1": rows}
+
+    def test_todo3_flags_invalid_overlap_and_two_way_mismatch(self):
+        frames = self._make_frames(
+            70,
+            eye=lambda f: "closed" if 0 <= f <= 19 else ("bad" if f == 65 else "open"),
+            mouth=lambda f: "yawn" if 25 <= f <= 59 else "closed",
+        )
+        events = {"c1": [
+            {"row": "2", "clip": "c1", "event": "yawn", "start": "25", "end": "55"},
+            {"row": "3", "clip": "c1", "event": "yawn", "start": "50", "end": "69"},
+        ]}
+        with patch.object(qc, "FLAGS", []):
+            qc.todo3_dms_su_kien_vs_frame({"frames": frames, "events": events})
+            got = {(f["quy_tac"], f["vi_tri"]) for f in qc.FLAGS}
+            self.assertIn(("gia_tri_khong_hop_le", "65-65"), got)
+            self.assertIn(("chong_lan", "50-55"), got)
+            self.assertIn(("frame_thieu_su_kien", "0-19"), got)
+
+    def test_todo4_ear_per_clip_ignores_glasses_and_catches_drop(self):
+        def eye_pts(y_gap):
+            pts = []
+            # mattrai 14..21 (width 20), matphai 22..29 (width 20)
+            for base, x0 in ((14, 100), (22, 200)):
+                coords = {
+                    base: (x0, 50), base + 1: (x0 + 5, 50 - y_gap), base + 2: (x0 + 10, 50 - y_gap),
+                    base + 3: (x0 + 15, 50 - y_gap), base + 4: (x0 + 20, 50),
+                    base + 5: (x0 + 15, 50 + y_gap), base + 6: (x0 + 10, 50 + y_gap),
+                    base + 7: (x0 + 5, 50 + y_gap),
+                }
+                for pid, (x, y) in coords.items():
+                    pts.append({"point_id": str(pid), "x": str(x), "y": str(y), "outside": "0"})
+            return pts
+
+        frames = self._make_frames(20)
+        # Glasses clip: open EAR = 0.20 (y_gap=2), drops to 0.04 (y_gap=0.4) on frames 10..15
+        diem = {("c1", f): eye_pts(0.4 if 10 <= f <= 15 else 2.0) for f in range(20)}
+        with patch.object(qc, "FLAGS", []):
+            qc.todo4_dms_ear({"frames": frames, "diem": diem})
+            self.assertEqual([(f["quy_tac"], f["vi_tri"]) for f in qc.FLAGS], [("ear_vs_nhan", "10-15")])
+
+    def test_todo5_structure_checks(self):
+        frames = self._make_frames(2)
+        base_rows = []
+        for skel, pids in qc.SKELETON.items():
+            for pid in pids:
+                x = 200 if skel.endswith("trai") else 100  # swapped L/R on frame 0
+                base_rows.append({"group": "F1", "skeleton": skel, "point_id": str(pid),
+                                  "x": str(x), "y": "50", "occluded": "0", "outside": "0"})
+        f1_rows = [dict(r, x="100" if r["skeleton"].endswith("trai") else "200")
+                   for r in base_rows if r["skeleton"] != "songmui"]
+        f1_rows.append(dict(f1_rows[0]))  # duplicate point_id
+        f1_rows[1] = dict(f1_rows[1], occluded="1", outside="1")
+        with patch.object(qc, "FLAGS", []):
+            qc.todo5_bai3_cau_truc({"frames": frames, "diem": {("c1", 0): base_rows, ("c1", 1): f1_rows}})
+            got = {(f["quy_tac"], f["vi_tri"]) for f in qc.FLAGS}
+            self.assertEqual(got, {
+                ("dao_trai_phai", "0-0"),
+                ("thieu_skeleton", "1-1"),
+                ("trung_point_id", "1-1"),
+                ("occ_va_out", "1-1"),
+            })
+
+    def test_mar_and_scenario_checks(self):
+        def mouth_pts(gap):
+            return [
+                {"point_id": "42", "x": "100", "y": "50", "outside": "0"},
+                {"point_id": "46", "x": "120", "y": "50", "outside": "0"},
+                {"point_id": "44", "x": "110", "y": str(50 - gap / 2), "outside": "0"},
+                {"point_id": "48", "x": "110", "y": str(50 + gap / 2), "outside": "0"},
+            ]
+
+        frames = self._make_frames(25, mouth=lambda f: "talk" if f < 12 else "closed")
+        # frames 0..11: talking MAR=0.25 (not flagged); frames 12..23: yawn MAR=0.80 (flagged)
+        diem = {("c1", f): mouth_pts(5.0 if f < 12 else 16.0) for f in range(25)}
+        L = {
+            "frames": frames,
+            "diem": diem,
+            "manifest": [{"file": "c1.mp4", "scenario": "DMS-01"}],
+            "kich_ban": {"DMS-01": {"su_kien_ky_vong": "yawn=1"}},
+            "events": {"c1": []},
+        }
+        with patch.object(qc, "FLAGS", []):
+            qc.tuychon_dms_mar_kich_ban(L)
+            got = {(f["quy_tac"], f["vi_tri"]) for f in qc.FLAGS}
+            self.assertEqual(got, {("mar_vs_nhan", "12-24"), ("lech_kich_ban", "")})
+
+
 if __name__ == "__main__":
     unittest.main()
