@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | `<điền MSSV>` | An | TODO-1, TODO-2, danh tính nâng cao, kiểm tay Hồ sơ, tích hợp script & soát nộp | Phong |
 | `2A202603027` | Trương Duy Anh | Prompt AI (`prompt_ai.md` + vị trí Bài 3), chuẩn hóa `issue_list.csv`, viết Ô 4 (`group_report.md`) | Việt Anh |
-| `2A202603109` | Việt Anh | TODO-6, TODO-7, OMS nâng cao, kiểm tay toàn bộ cờ OMS mức cao | Duy Anh |
+| `2A202603109` | Nguyễn Hoàng Việt Anh | TODO-6, TODO-7, OMS nâng cao, kiểm tay toàn bộ cờ OMS mức cao | Duy Anh |
 | `2A202603126` | Đinh Trường Phong | TODO-3, TODO-4, TODO-5, MAR/kịch bản nâng cao, kiểm tay DMS | An |
 
 | Việc | Người phụ trách | Bằng chứng |

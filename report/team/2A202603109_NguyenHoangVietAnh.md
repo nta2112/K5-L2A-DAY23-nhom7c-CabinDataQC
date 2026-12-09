@@ -1,7 +1,7 @@
 # Báo cáo cá nhân · Day 23
 
 - MSSV: `2A202603109`
-- Họ và tên: Việt Anh
+- Họ và tên: Nguyễn Hoàng Việt Anh
 - Tên nhóm: `nhom7c` (K5 - L2A)
 
 ## Phần việc và bằng chứng
