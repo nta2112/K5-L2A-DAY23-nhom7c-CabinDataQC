@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,Hiểu cách đối chiếu dữ liệu thu thực tế với kịch bản và ma trận phủ trong kich_ban.csv/muc_tieu.json.,Ôn lại cách thiết kế ma trận phủ theo điều kiện khó trước Day 24.
+Synthetic & domain gap,Day 17–18,2,Phân biệt rõ dữ liệu synthetic không cần phiếu đồng ý và không được lọt vào tập test.,Đọc lại ghi chú về domain gap và kiểm tra phân bố synthetic trong hồ sơ lô.
+Pipeline & active learning,Day 19,2,Áp dụng luồng máy quét tự động rồi người mở ảnh xác nhận cờ trước khi quyết định sửa.,Ghi lại quy trình lọc mẫu ưu tiên kiểm tay cho các cờ mức cao/trung bình.
+Road elements & SVM,Day 20,2,Nắm được cách kiểm quy ước hình học và nhãn cấu trúc tương tự kiểm điểm/mặt nạ.,Xem lại checklist lỗi hình học thường gặp ở dữ liệu camera trước Day 24.
+Gán nhãn DMS & OMS,Day 21–22,3,Đã kiểm tay 15 cờ DMS trên CAB-B01 và phân biệt được lỗi điểm Bài 3 do lóa kính (cab_1003) với lỗi nhãn eye (cab_1004).,Kiểm chéo thêm phần Hồ sơ của An để nắm đều cả 3 mảng DMS/OMS/Hồ sơ.
+"Cabin: thu, đồng ý, script QC",Day 23,3,Hoàn thành TODO-3/4/5 và MAR/kịch bản trong src/kiem_cabin.py đạt 8/8 recall DMS và 0 cờ nhầm trên CAB-L01 kèm 12/12 unit test pass.,Chạy lại report_CAB-B01.csv và soát đồng bộ issue_list.csv sau khi cả nhóm ghép xong TODO-6/7.
