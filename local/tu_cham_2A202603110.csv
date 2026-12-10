@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Đã nắm cách đọc ma trận độ phủ và xác định 3 ô thiếu clip thật trong muc_tieu.json của CAB-B01.","Ôn lại cách lập kế hoạch thu bù dữ liệu theo các ô ma trận bị thiếu."
+Synthetic & domain gap,Day 17–18,2,"Đã cài quy tắc tách synthetic khỏi tập test và không tính synthetic vào ma trận phủ clip thật (TODO-2).","Xem lại các lưu ý khi trộn dữ liệu synthetic vào tập train để tránh domain gap."
+Pipeline & active learning,Day 19,2,"Đã tích hợp script QC 4 thành viên, chạy đối chiếu tự động bằng cham_report.py và unit test tests/test_qc.py.","Hệ thống hóa lại quy trình kiểm tra tự động kết hợp kiểm tay theo mẫu."
+Road elements & SVM,Day 20,2,"Hiểu cấu trúc nhãn COCO và cách tách đặc trưng hình học để kiểm tra dữ liệu đầu vào.","Ôn lại phần trích xuất đặc trưng và đánh giá mô hình SVM."
+Gán nhãn DMS & OMS,Day 21–22,2,"Đã kiểm chéo mảng DMS và soát đủ 10/10 cờ OMS mức cao trên CAB-B01 theo guideline Day 21-22.","Đọc lại các ngoại lệ của OMS (bế trẻ, ghế trẻ em, pose khoanh tay) cho chắc."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Hoàn thành TODO-1, TODO-2, danh tính nâng cao đạt 100% precision/recall mảng Hồ sơ, ghép script đạt 40/40 trên CAB-L01 và chốt hồ sơ Ô 4.","Kiểm lại link fork public và nộp file tự chấm Ô 5 lên LMS trước hạn."
